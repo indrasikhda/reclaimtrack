@@ -1,56 +1,68 @@
-# Welcome to your Expo app 👋
+# ReclaimTrack
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 1. Nama Produk
+**ReclaimTrack** — *Aplikasi Sistem Informasi Geografis Lintas Platform untuk Pemantauan Rehabilitasi Lahan dan Kesehatan Vegetasi*
 
-## Get started
+---
 
-1. Install dependencies
+## 2. Deskripsi Produk
+**ReclaimTrack** adalah aplikasi pemantauan geospasial lintas platform (*Android* dan *Web*) yang dirancang untuk memudahkan petugas lapangan dan pengambil keputusan dalam mencatat, mengelola, serta mengevaluasi kondisi plot rehabilitasi dan reklamasi lahan secara *real-time*. 
 
-   ```bash
-   npm install
-   ```
+Aplikasi ini mengintegrasikan perekaman koordinat berbasis **titik (*Point*)** untuk data sampel detail dan **poligon (*Polygon*)** untuk luasan zona tanam dalam satu basis data awan (*cloud*). Fitur utama yang tersedia meliputi:
+- **Autentikasi Petugas:** Sistem masuk (*Login*) dan pendaftaran akun (*Register*).
+- **Peta Interaktif & Digitasi Langsung:** Visualisasi sebaran titik dan poligon berdasarkan status kesehatan vegetasi (*Sehat*, *Perlu Perawatan*, *Kritis*), filter status, panel daftar objek, kontrol *layer basemap*, serta mode digitasi langsung dengan perhitungan luas otomatis.
+- **Dashboard Analitik:** Ringkasan jumlah plot per status, grafik distribusi, rata-rata akurasi GNSS, total luas poligon terdigitasi, serta daftar aktivitas terbaru.
+- **Riwayat & Navigasi Lapangan:** Pelacakan riwayat tinggi tanaman dan tutupan kanopi, serta tautan rute navigasi langsung ke Google Maps.
+- **Interoperabilitas Data:** Ekspor seluruh dataset plot ke format standar spasial **GeoJSON** (`reclaimtrack-plots.geojson`).
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 3. Komponen Pembangun Produk
+| Kategori | Komponen / Teknologi | Fungsi |
+| :--- | :--- | :--- |
+| **Frontend & Framework** | React Native, Expo, Expo Router, TypeScript | Pengembangan antarmuka responsif lintas platform (*mobile* dan *web*) |
+| **Backend & Basis Data** | Firebase Authentication & Firebase Realtime Database | Manajemen autentikasi petugas serta sinkronisasi data plot secara *real-time* |
+| **Pemetaan Web** | Leaflet.js | Render peta interaktif, *layer control*, serta digitasi titik dan poligon pada *web* |
+| **Utilitas Spasial** | Perhitungan *Centroid* & Luas Poligon, Ekspor GeoJSON | Kalkulasi otomatis luasan area ($m^2$/ha) dan konversi data spasial standar |
+| **Navigasi** | Integrasi Google Maps URL Scheme | Petunjuk arah rute lapangan menuju koordinat plot |
+| **Ikon & UI** | `@expo/vector-icons` (`FontAwesome5`), React Native Safe Area Context | Komponen ikonografi dan tata letak adaptif layar |
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 4. Sumber Data
+1. **Data Primer (Survei Lapangan / Input Pengguna):**
+   Data atribut dan geometri yang direkam langsung oleh petugas melalui formulir maupun digitasi peta, tersimpan dalam format JSON pada **Firebase Realtime Database** dengan struktur:
+   - Identitas & lokasi: `kode_plot`, `nama_lokasi`, `coordinates`, `accuration`, `created_by`, `updated_at`.
+   - Geometri: `geometry_type` (`Point`/`Polygon`), `polygon_coords`, `area_m2`.
+   - Kondisi vegetasi: `jenis_vegetasi`, `status` (`Sehat` / `Perlu Perawatan` / `Kritis`), `tinggi_cm`, `tutupan_kanopi`, `catatan`.
+2. **Peta Dasar (*Basemap*):**
+   - **OpenStreetMap (OSM):** Peta dasar jalan dan orientasi wilayah.
+   - **Esri World Imagery:** Citra satelit resolusi tinggi untuk acuan visual dan digitasi batas area rehabilitasi.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 5. Tangkapan Layar Komponen Penting Produk
+> *Silakan ganti path gambar di bawah ini dengan file tangkapan layar yang diunggah ke folder `assets/screenshots/` di repositori GitHub Anda.*
 
-When you're ready, run:
+### a. Halaman Beranda (*Landing Page*) & Autentikasi
+Menampilkan ringkasan kapabilitas sistem serta akses menuju halaman masuk (*Login*) dan buat akun petugas.
+![Halaman Beranda ReclaimTrack](./assets/screenshots/landing.png)
 
-```bash
-npm run reset-project
-```
+### b. Dashboard Analitik
+Menampilkan ringkasan KPI status kesehatan vegetasi, grafik distribusi, total luas poligon terdigitasi, serta fitur ekspor GeoJSON.
+![Dashboard Analitik ReclaimTrack](./assets/screenshots/dashboard.png)
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### c. Peta Interaktif & Mode Digitasi
+Menampilkan sebaran plot titik dan poligon, filter kapsul berdasarkan status, panel *Daftar Objek*, kontrol *layer basemap*, serta *bottom sheet* detail plot.
+![Peta Interaktif ReclaimTrack](./assets/screenshots/peta.png)
 
-### Other setup steps
+### d. Formulir Input & Edit Plot
+Antarmuka terstruktur untuk mencatat maupun memperbarui atribut vegetasi, koordinat, dan geometri plot.
+![Formulir Plot ReclaimTrack](./assets/screenshots/form-plot.png)
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+---
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Pengembang
+- **Nama:** Indrasto Ikhda Nuhaad
+- **NIM:** 24/544904/SV/25564
+- **Program Studi:** D4 Sistem Informasi Geografis, Departemen Teknologi Kebumian, Sekolah Vokasi, Universitas Gadjah Mada
