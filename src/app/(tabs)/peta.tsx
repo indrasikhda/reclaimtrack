@@ -148,6 +148,21 @@ export default function PetaScreen() {
     return () => unsubscribe();
   }, []);
 
+  // Turunkan Layer Control Leaflet agar berada di bawah baris filter (web)
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .leaflet-top.leaflet-right {
+        margin-top: 56px;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => style.remove();
+  }, []);
+
   const counts = useMemo<Record<FilterOption, number>>(() => {
     const summary: Record<FilterOption, number> = {
       Semua: plots.length,
@@ -361,7 +376,7 @@ export default function PetaScreen() {
             styles.topOverlay,
             {
               left: Platform.OS === 'web' ? 56 : 0,
-              right: Platform.OS === 'web' ? 60 : 0,
+              right: 0,
             },
           ]}
           pointerEvents="box-none"
