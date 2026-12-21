@@ -42,12 +42,11 @@ Aplikasi ini mengintegrasikan perekaman koordinat berbasis **titik (*Point*)** u
 ---
 
 ## 5. Tangkapan Layar Komponen Penting Produk
-> *Silakan ganti path gambar di bawah ini dengan file tangkapan layar yang diunggah ke folder `assets/screenshots/` di repositori GitHub Anda.*
 
 ### a. Halaman Beranda (*Landing Page*) & Autentikasi
 Menampilkan ringkasan kapabilitas sistem serta akses menuju halaman masuk (*Login*) dan buat akun petugas.
 ![Halaman Beranda ReclaimTrack](./assets/screenshots/landing.png)
-
+![Halaman Login ReclaimTrack](./assets/screenshots/login.png)
 ### b. Dashboard Analitik
 Menampilkan ringkasan KPI status kesehatan vegetasi, grafik distribusi, total luas poligon terdigitasi, serta fitur ekspor GeoJSON.
 ![Dashboard Analitik ReclaimTrack](./assets/screenshots/dashboard.png)
@@ -59,6 +58,7 @@ Menampilkan sebaran plot titik dan poligon, filter kapsul berdasarkan status, pa
 ### d. Formulir Input & Edit Plot
 Antarmuka terstruktur untuk mencatat maupun memperbarui atribut vegetasi, koordinat, dan geometri plot.
 ![Formulir Plot ReclaimTrack](./assets/screenshots/form-plot.png)
+![Formulir Edit ReclaimTrack](./assets/screenshots/form-edit.png)
 
 ---
 
