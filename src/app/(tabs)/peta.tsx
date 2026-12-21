@@ -148,7 +148,7 @@ export default function PetaScreen() {
     return () => unsubscribe();
   }, []);
 
-  // Turunkan Layer Control Leaflet agar berada di bawah baris filter (web)
+  
   useEffect(() => {
     if (Platform.OS !== 'web') return;
 
