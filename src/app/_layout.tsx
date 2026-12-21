@@ -1,9 +1,9 @@
 import {
-  Stack,
-  useRootNavigationState,
-  useRouter,
-  useSegments,
-  type Href,
+    Stack,
+    useRootNavigationState,
+    useRouter,
+    useSegments,
+    type Href,
 } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { onAuthStateChanged, type User } from 'firebase/auth';
@@ -37,10 +37,11 @@ export default function RootLayout() {
       return;
     }
 
-    const currentRoute = segments[0];
+    const currentRoute = segments[0] as string;
+    const isLanding = currentRoute === 'landing';
     const inAuthScreen = currentRoute === 'login' || currentRoute === 'register';
 
-    if (!user && !inAuthScreen) {
+    if (!user && !inAuthScreen && !isLanding) {
       router.replace('/login' as Href);
     } else if (user && inAuthScreen) {
       router.replace('/(tabs)' as Href);
@@ -65,6 +66,7 @@ export default function RootLayout() {
         contentStyle: { backgroundColor: '#F8FAF9' },
       }}
     >
+      <Stack.Screen name="landing" options={{ headerShown: false }} />
       <Stack.Screen name="login" options={{ headerShown: false }} />
       <Stack.Screen name="register" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
