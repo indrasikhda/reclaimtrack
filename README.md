@@ -65,4 +65,3 @@ Antarmuka terstruktur untuk mencatat maupun memperbarui atribut vegetasi, koordi
 ## Pengembang
 - **Nama:** Indrasto Ikhda Nuhaad
 - **NIM:** 24/544904/SV/25564
-- **Program Studi:** D4 Sistem Informasi Geografis, Departemen Teknologi Kebumian, Sekolah Vokasi, Universitas Gadjah Mada
