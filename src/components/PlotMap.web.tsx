@@ -247,7 +247,7 @@ export default function PlotMap({
       L.control.layers({
         'OpenStreetMap': osm,
         'Esri World Imagery': esri
-      }).addTo(map);
+      }, null, { position: 'topleft' }).addTo(map);
 
       var plotsLayer = L.layerGroup().addTo(map);
       var draftLayer = L.layerGroup().addTo(map);

@@ -148,19 +148,27 @@ export default function PetaScreen() {
     return () => unsubscribe();
   }, []);
 
-  
+  // Pindahkan control layer Leaflet ke kiri agar tidak tumpang tindih dengan fitur lain
   useEffect(() => {
-    if (Platform.OS !== 'web') return;
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
 
     const style = document.createElement('style');
     style.textContent = `
       .leaflet-top.leaflet-right {
-        margin-top: 56px;
+        left: 12px !important;
+        right: auto !important;
+        margin-top: 84px !important;
+      }
+      .leaflet-top.leaflet-right .leaflet-control-layers {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
       }
     `;
     document.head.appendChild(style);
 
-    return () => style.remove();
+    return () => {
+      style.remove();
+    };
   }, []);
 
   const counts = useMemo<Record<FilterOption, number>>(() => {
