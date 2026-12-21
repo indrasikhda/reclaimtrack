@@ -1,7 +1,7 @@
 # ReclaimTrack
 
 ## 1. Nama Produk
-**ReclaimTrack*:*Aplikasi Sistem Informasi Geografis Lintas Platform untuk Pemantauan Rehabilitasi Lahan dan Kesehatan Vegetasi*
+**ReclaimTrack* : *Aplikasi Sistem Informasi Geografis Lintas Platform untuk Pemantauan Rehabilitasi Lahan dan Kesehatan Vegetasi*
 
 ---
 
